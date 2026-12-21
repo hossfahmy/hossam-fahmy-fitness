@@ -65,6 +65,11 @@ if (assessmentForm && formStatus) {
       formStatus.classList.add("is-success");
 
       assessmentForm.reset();
+      const submittedEmailInput = assessmentForm.querySelector(
+        'input[name="email"]',
+      );
+
+      if (submittedEmailInput) submittedEmailInput.setCustomValidity("");
     } catch (error) {
       // Submission failure
       formStatus.textContent =
@@ -112,7 +117,11 @@ if (emailInput) {
 
     if (!domain) return;
 
-    const correction = emailCorrections[domain.toLowerCase()];
+    const normalizedDomain = domain.toLowerCase();
+
+    const correction = Object.hasOwn(emailCorrections, normalizedDomain)
+      ? emailCorrections[normalizedDomain]
+      : null;
 
     if (correction) {
       emailInput.setCustomValidity(`Did you mean ${username}@${correction}?`);
@@ -132,4 +141,63 @@ const currentYear = document.getElementById("current-year");
 
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
+}
+
+// 5. MOBILE NAVIGATION
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNavigation = document.getElementById("main-navigation");
+
+if (menuToggle && mainNavigation) {
+  function setMenuState(isOpen) {
+    mainNavigation.classList.toggle("is-open", isOpen);
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu",
+    );
+  }
+
+  // Open or close the menu
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+    setMenuState(!isOpen);
+  });
+
+  // Close when a navigation link is selected
+  mainNavigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setMenuState(false);
+    });
+  });
+
+  // Close using the Escape key
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      menuToggle.getAttribute("aria-expanded") === "true"
+    ) {
+      setMenuState(false);
+      menuToggle.focus();
+    }
+  });
+
+  // Close when clicking outside the header
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".site-header")) {
+      setMenuState(false);
+    }
+  });
+
+  // Reset menu when switching to desktop
+  const desktopBreakpoint = window.matchMedia("(min-width: 1101px)");
+
+  desktopBreakpoint.addEventListener("change", (event) => {
+    if (event.matches) {
+      setMenuState(false);
+    }
+  });
 }
