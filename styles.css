@@ -907,7 +907,7 @@ button {
   width: 100%;
   height: 100%;
   padding: 16px;
-  background-color: #252520;
+  background-color: var(--color-dark);
   text-align: center;
 }
 
@@ -2236,4 +2236,412 @@ summary:focus-visible,
 
 .skip-link:focus {
   transform: translateY(0);
+}
+/* =========================================
+   18. MEDIA GALLERY AND MEDIA VIEWER
+========================================= */
+
+/* Gallery layout */
+
+.coach-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: clamp(160px, 19vw, 240px);
+  gap: 16px;
+}
+
+.gallery-featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Interactive media tiles */
+
+.media-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--border-radius);
+  background-color: #252520;
+  color: var(--color-light);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.media-trigger img,
+.media-trigger video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+}
+
+/* Video play button */
+
+.media-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background-color: rgba(23, 23, 20, 0.7);
+  transform: translate(-50%, -50%);
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.media-play::after {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 14px solid var(--color-white);
+}
+
+.media-trigger:hover .media-play {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.media-trigger:hover .media-play::after {
+  border-left-color: var(--color-dark);
+}
+
+.gallery-featured .media-play {
+  width: 76px;
+  height: 76px;
+}
+
+.gallery-featured .media-play::after {
+  border-top-width: 12px;
+  border-bottom-width: 12px;
+  border-left-width: 18px;
+}
+
+/* Gallery video labels */
+
+.media-label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 32px 16px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  pointer-events: none;
+}
+
+.gallery-featured .media-label {
+  padding: 40px 24px 20px;
+  font-size: 18px;
+}
+
+/* Client success videos */
+
+.client-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.client-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Full-screen media viewer */
+
+.media-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.media-viewer::backdrop {
+  background-color: rgba(0, 0, 0, 0.94);
+}
+
+.media-viewer-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 64px 24px 24px;
+}
+
+.media-viewer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1100px;
+  max-height: 100%;
+  width: 100%;
+}
+
+.media-viewer-content img,
+.media-viewer-content video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 88px);
+  object-fit: contain;
+  border-radius: var(--border-radius);
+}
+
+.media-viewer-content video {
+  background-color: #000;
+}
+
+/* Close button */
+
+.media-viewer-close {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  transition: var(--transition);
+}
+
+.media-viewer-close svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.media-viewer-close:hover {
+  background-color: var(--color-gold);
+  color: var(--color-dark);
+}
+
+body.media-viewer-open {
+  overflow: hidden;
+}
+
+/* Responsive media gallery */
+
+@media (max-width: 768px) {
+  .coach-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(150px, 30vw, 240px);
+    gap: 12px;
+  }
+
+  .gallery-featured {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .coach-gallery .gallery-item:last-child {
+    grid-column: span 2;
+  }
+
+  .media-label {
+    font-size: 12px;
+    padding: 24px 12px 10px;
+  }
+
+  .gallery-featured .media-label {
+    font-size: 16px;
+  }
+
+  .media-play {
+    width: 48px;
+    height: 48px;
+  }
+
+  .gallery-featured .media-play {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  .media-viewer-container {
+    padding: 64px 12px 16px;
+  }
+
+  .media-viewer-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+/* =========================================
+   19. FEATURED PORTRAIT GALLERY
+========================================= */
+
+.coach-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1.25fr 1.2fr 1.1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+
+  grid-template-areas:
+    "coaching group personal personal"
+    "coaching athletic athletic-photo client-photo";
+
+  aspect-ratio: 1.65 / 1;
+  gap: 12px;
+}
+
+/* Assign each media item to its position */
+
+.coach-gallery .gallery-featured {
+  grid-area: coaching;
+}
+
+.coach-gallery .gallery-group {
+  grid-area: group;
+}
+
+.coach-gallery .gallery-personal {
+  grid-area: personal;
+}
+
+.coach-gallery .gallery-athletic-video {
+  grid-area: athletic;
+}
+
+.coach-gallery .gallery-athletic-photo {
+  grid-area: athletic-photo;
+}
+
+.coach-gallery .gallery-client-photo {
+  grid-area: client-photo;
+}
+
+/* Media tile styling */
+
+.coach-gallery .gallery-item {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  border: none;
+  overflow: hidden;
+  background-color: var(--color-dark);
+}
+
+/* Fill tiles while preserving media proportions */
+
+.coach-gallery .media-trigger img,
+.coach-gallery .media-trigger video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Individual photograph positioning */
+
+.coach-gallery .gallery-personal img {
+  object-position: center;
+}
+
+.coach-gallery .gallery-athletic-photo img {
+  object-position: center;
+}
+
+.coach-gallery .gallery-client-photo img {
+  object-position: center;
+}
+
+/* More subtle video labels */
+
+.coach-gallery .media-label {
+  padding: 24px 12px 12px;
+  font-size: 13px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+}
+
+.coach-gallery .gallery-featured .media-label {
+  font-size: 16px;
+  padding: 32px 16px 16px;
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 768px) {
+  .coach-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-areas:
+      "coaching group"
+      "coaching personal"
+      "athletic athletic-photo"
+      "athletic client-photo";
+
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    aspect-ratio: 1 / 1.8;
+    gap: 10px;
+  }
+
+  .coach-gallery .media-label {
+    font-size: 12px;
+    padding: 20px 10px 10px;
+  }
+
+  .coach-gallery .gallery-featured .media-label {
+    font-size: 14px;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+  .coach-gallery {
+    gap: 8px;
+  }
+
+  .coach-gallery .media-play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .coach-gallery .gallery-featured .media-play {
+    width: 52px;
+    height: 52px;
+  }
 }

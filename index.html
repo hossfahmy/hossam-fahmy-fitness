@@ -766,137 +766,107 @@
           <!-- Featured media gallery -->
           <div class="coach-gallery">
             <!-- Featured coaching video -->
-            <div class="gallery-item gallery-featured">
-              <div class="media-placeholder">
-                <svg class="media-icon" aria-hidden="true">
-                  <use href="#icon-media-play" />
-                </svg>
-                <span>Coaching Video</span>
-              </div>
-            </div>
+            <button
+              type="button"
+              class="gallery-item gallery-featured media-trigger"
+              data-type="video"
+              data-src="assets/videos/coaching.mp4"
+              aria-label="Play coaching and demonstrations video"
+            >
+              <video
+                src="assets/videos/coaching.mp4#t=0.001"
+                preload="metadata"
+                muted
+                playsinline
+                aria-hidden="true"
+              ></video>
+              <span class="media-play" aria-hidden="true"></span>
+              <span class="media-label">Coaching &amp; Demonstrations</span>
+            </button>
 
-            <!-- Athletic video -->
-            <div class="gallery-item">
-              <div class="media-placeholder">
-                <svg class="media-icon" aria-hidden="true">
-                  <use href="#icon-media-play" />
-                </svg>
-                <span>Athletic Video</span>
-              </div>
-            </div>
+            <!-- Group fitness -->
+            <button
+              type="button"
+              class="gallery-item gallery-group media-trigger"
+              data-type="video"
+              data-src="assets/videos/group-fitness.mp4"
+              aria-label="Play group fitness video"
+            >
+              <video
+                src="assets/videos/group-fitness.mp4#t=0.001"
+                preload="metadata"
+                muted
+                playsinline
+                aria-hidden="true"
+              ></video>
+              <span class="media-play" aria-hidden="true"></span>
+              <span class="media-label">Group Fitness</span>
+            </button>
 
             <!-- Personal photograph -->
-            <div class="gallery-item">
-              <div class="media-placeholder">
-                <svg class="media-icon" aria-hidden="true">
-                  <use href="#icon-media-image" />
-                </svg>
-                <span>Personal Photo</span>
-              </div>
-            </div>
-
-            <!-- Group fitness video -->
-            <div class="gallery-item">
-              <div class="media-placeholder">
-                <svg class="media-icon" aria-hidden="true">
-                  <use href="#icon-media-play" />
-                </svg>
-                <span>Group Fitness</span>
-              </div>
-            </div>
+            <button
+              type="button"
+              class="gallery-item gallery-personal media-trigger"
+              data-type="image"
+              data-src="assets/images/coach-personal.jpeg"
+              aria-label="Enlarge personal photograph"
+            >
+              <img
+                src="assets/images/coach-personal.jpeg"
+                alt="Hossam Fahmy"
+                loading="lazy"
+              />
+            </button>
 
             <!-- Athletic photograph -->
-            <div class="gallery-item">
-              <div class="media-placeholder">
-                <svg class="media-icon" aria-hidden="true">
-                  <use href="#icon-media-image" />
-                </svg>
-                <span>Athletic Photo</span>
-              </div>
-            </div>
+            <button
+              type="button"
+              class="gallery-item gallery-athletic-photo media-trigger"
+              data-type="image"
+              data-src="assets/images/coach-athletic.jpeg"
+              aria-label="Enlarge athletic photograph"
+            >
+              <img
+                src="assets/images/coach-athletic.jpeg"
+                alt="Hossam Fahmy in an athletic setting"
+                loading="lazy"
+              />
+            </button>
 
-            <!-- Exercise demonstration -->
-            <div class="gallery-item">
-              <div class="media-placeholder">
-                <svg class="media-icon" aria-hidden="true">
-                  <use href="#icon-media-play" />
-                </svg>
-                <span>Exercise Demonstration</span>
-              </div>
-            </div>
+            <!-- Athletic performance -->
+            <button
+              type="button"
+              class="gallery-item gallery-athletic-video media-trigger"
+              data-type="video"
+              data-src="assets/videos/athletic-performance.mp4"
+              aria-label="Play athletic performance video"
+            >
+              <video
+                src="assets/videos/athletic-performance.mp4#t=0.001"
+                preload="metadata"
+                muted
+                playsinline
+                aria-hidden="true"
+              ></video>
+              <span class="media-play" aria-hidden="true"></span>
+              <span class="media-label">Athletic Performance</span>
+            </button>
+
+            <!-- Photograph with client -->
+            <button
+              type="button"
+              class="gallery-item gallery-client-photo media-trigger"
+              data-type="image"
+              data-src="assets/images/coach-with-client.jpeg"
+              aria-label="Enlarge photograph with client"
+            >
+              <img
+                src="assets/images/coach-with-client.jpeg"
+                alt="Hossam Fahmy with a personal training client"
+                loading="lazy"
+              />
+            </button>
           </div>
-
-          <!-- Expandable media gallery -->
-          <details class="expandable extra-gallery">
-            <summary class="expand-toggle">
-              <span class="label-closed">View More</span>
-              <span class="label-open">View Less</span>
-
-              <svg class="toggle-icon icon-closed" aria-hidden="true">
-                <use href="#icon-expand" />
-              </svg>
-
-              <svg class="toggle-icon icon-open" aria-hidden="true">
-                <use href="#icon-collapse" />
-              </svg>
-            </summary>
-
-            <div class="extra-gallery-grid">
-              <div class="gallery-item">
-                <div class="media-placeholder">
-                  <svg class="media-icon" aria-hidden="true">
-                    <use href="#icon-media-play" />
-                  </svg>
-                  <span>Athletic Training</span>
-                </div>
-              </div>
-
-              <div class="gallery-item">
-                <div class="media-placeholder">
-                  <svg class="media-icon" aria-hidden="true">
-                    <use href="#icon-media-play" />
-                  </svg>
-                  <span>Personal Coaching</span>
-                </div>
-              </div>
-
-              <div class="gallery-item">
-                <div class="media-placeholder">
-                  <svg class="media-icon" aria-hidden="true">
-                    <use href="#icon-media-play" />
-                  </svg>
-                  <span>Group Fitness</span>
-                </div>
-              </div>
-
-              <div class="gallery-item">
-                <div class="media-placeholder">
-                  <svg class="media-icon" aria-hidden="true">
-                    <use href="#icon-media-play" />
-                  </svg>
-                  <span>Strength Training</span>
-                </div>
-              </div>
-
-              <div class="gallery-item">
-                <div class="media-placeholder">
-                  <svg class="media-icon" aria-hidden="true">
-                    <use href="#icon-media-image" />
-                  </svg>
-                  <span>Personal Photo</span>
-                </div>
-              </div>
-
-              <div class="gallery-item">
-                <div class="media-placeholder">
-                  <svg class="media-icon" aria-hidden="true">
-                    <use href="#icon-media-play" />
-                  </svg>
-                  <span>Exercise Demonstration</span>
-                </div>
-              </div>
-            </div>
-          </details>
 
           <!-- Experience statistics -->
           <div class="coach-stats">
@@ -923,62 +893,90 @@
             <div class="client-grid">
               <!-- Don -->
               <article class="client-card">
-                <div class="client-media">
-                  <div class="media-placeholder">
-                    <svg class="media-icon" aria-hidden="true">
-                      <use href="#icon-media-play" />
-                    </svg>
-                    <span>Client Video</span>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  class="client-media media-trigger"
+                  data-type="video"
+                  data-src="assets/videos/client-don.mp4"
+                  aria-label="Play Don's success story"
+                >
+                  <video
+                    src="assets/videos/client-don.mp4#t=0.001"
+                    preload="metadata"
+                    muted
+                    playsinline
+                    aria-hidden="true"
+                  ></video>
+                  <span class="media-play" aria-hidden="true"></span>
+                </button>
 
                 <div class="client-content">
                   <h3>Don</h3>
-                  <p class="client-story-title">Strength &amp; Mobility</p>
+                  <p class="client-story-title">Strength Has No Age Limit</p>
                   <p class="client-story">
-                    Demonstrating impressive strength, mobility and physical
-                    capabilities.
+                    At 79, Don continues to challenge himself, demonstrating
+                    remarkable strength, mobility and athletic ability.
                   </p>
                 </div>
               </article>
 
               <!-- Gretchen -->
               <article class="client-card">
-                <div class="client-media">
-                  <div class="media-placeholder">
-                    <svg class="media-icon" aria-hidden="true">
-                      <use href="#icon-media-play" />
-                    </svg>
-                    <span>Client Video</span>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  class="client-media media-trigger"
+                  data-type="video"
+                  data-src="assets/videos/client-gretchen.mp4"
+                  aria-label="Play Gretchen's success story"
+                >
+                  <video
+                    src="assets/videos/client-gretchen.mp4#t=0.001"
+                    preload="metadata"
+                    muted
+                    playsinline
+                    aria-hidden="true"
+                  ></video>
+                  <span class="media-play" aria-hidden="true"></span>
+                </button>
 
                 <div class="client-content">
                   <h3>Gretchen</h3>
-                  <p class="client-story-title">A Personal Milestone</p>
+                  <p class="client-story-title">Never Too Late to Learn</p>
                   <p class="client-story">
-                    Performing get-ups for the first time in over 20 years.
+                    Building mobility, agility and coordination while achieving
+                    her first-ever weighted Turkish get-up in her 60s.
                   </p>
                 </div>
               </article>
 
-              <!-- Elizabeth -->
+              <!-- Various clients -->
               <article class="client-card">
-                <div class="client-media">
-                  <div class="media-placeholder">
-                    <svg class="media-icon" aria-hidden="true">
-                      <use href="#icon-media-play" />
-                    </svg>
-                    <span>Client Video</span>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  class="client-media media-trigger"
+                  data-type="video"
+                  data-src="assets/videos/client-compilation.mp4"
+                  aria-label="Play client success compilation"
+                >
+                  <video
+                    src="assets/videos/client-compilation.mp4#t=0.001"
+                    preload="metadata"
+                    muted
+                    playsinline
+                    aria-hidden="true"
+                  ></video>
+                  <span class="media-play" aria-hidden="true"></span>
+                </button>
 
                 <div class="client-content">
-                  <h3>Elizabeth</h3>
-                  <p class="client-story-title">Building Athleticism</p>
+                  <h3>Every Body. Every Ability.</h3>
+                  <p class="client-story-title">
+                    Progress Looks Different for Everyone
+                  </p>
                   <p class="client-story">
-                    Developing athletic skills through rotational medicine ball
-                    throws and single-leg squats.
+                    Whatever your age, fitness level or physical limitations,
+                    the right training and consistency can help you achieve
+                    meaningful progress.
                   </p>
                 </div>
               </article>
@@ -1474,5 +1472,26 @@
         </div>
       </div>
     </footer>
+
+    <!-- Media Viewer -->
+    <dialog class="media-viewer" id="media-viewer" aria-label="Media viewer">
+      <div class="media-viewer-container">
+        <button
+          type="button"
+          class="media-viewer-close"
+          id="media-viewer-close"
+          aria-label="Close media viewer"
+          autofocus
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+
+        <div class="media-viewer-content" id="media-viewer-content">
+          <!-- Media inserted dynamically using JavaScript -->
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>

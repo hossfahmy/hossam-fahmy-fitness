@@ -201,3 +201,105 @@ if (menuToggle && mainNavigation) {
     }
   });
 }
+/* =========================================
+   6. MEDIA GALLERY AND MEDIA VIEWER
+========================================= */
+
+const mediaViewer = document.getElementById("media-viewer");
+const mediaViewerContent = document.getElementById("media-viewer-content");
+const mediaViewerClose = document.getElementById("media-viewer-close");
+
+if (mediaViewer && mediaViewerContent && mediaViewerClose) {
+  let activeMediaTrigger = null;
+
+  // Open the media viewer
+  function openMediaViewer(trigger) {
+    if (mediaViewer.open) return;
+
+    const source = trigger.dataset.src;
+    const type = trigger.dataset.type;
+
+    if (!source || !["video", "image"].includes(type)) return;
+
+    activeMediaTrigger = trigger;
+    mediaViewerContent.replaceChildren();
+
+    let mediaElement;
+
+    // Create a video player
+    if (type === "video") {
+      mediaElement = document.createElement("video");
+
+      mediaElement.src = source;
+      mediaElement.controls = true;
+      mediaElement.playsInline = true;
+      mediaElement.preload = "auto";
+      mediaElement.autoplay = false;
+
+      mediaElement.setAttribute(
+        "aria-label",
+        trigger.getAttribute("aria-label") || "Video player",
+      );
+    }
+
+    // Create an enlarged photograph
+    if (type === "image") {
+      mediaElement = document.createElement("img");
+
+      mediaElement.src = source;
+      mediaElement.alt =
+        trigger.querySelector("img")?.alt || "Gallery photograph";
+    }
+
+    mediaViewerContent.appendChild(mediaElement);
+
+    mediaViewer.showModal();
+    document.body.classList.add("media-viewer-open");
+
+    // Play video after the visitor explicitly clicks it
+    if (type === "video") {
+      mediaElement.play().catch(() => {
+        // Manual playback remains available if blocked
+      });
+    }
+  }
+
+  // Listen for gallery and client media clicks
+  document.querySelectorAll(".media-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      openMediaViewer(trigger);
+    });
+  });
+
+  // Close using the close button
+  mediaViewerClose.addEventListener("click", () => {
+    mediaViewer.close();
+  });
+
+  // Close when clicking outside the displayed media
+  mediaViewer.addEventListener("click", (event) => {
+    if (!event.target.closest("video, img, button")) {
+      mediaViewer.close();
+    }
+  });
+
+  // Clean up after closing, including Escape key closure
+  mediaViewer.addEventListener("close", () => {
+    const activeVideo = mediaViewerContent.querySelector("video");
+
+    if (activeVideo) {
+      activeVideo.pause();
+      activeVideo.removeAttribute("src");
+      activeVideo.load();
+    }
+
+    mediaViewerContent.replaceChildren();
+    document.body.classList.remove("media-viewer-open");
+
+    // Restore keyboard focus
+    if (activeMediaTrigger) {
+      activeMediaTrigger.focus({ preventScroll: true });
+      activeMediaTrigger = null;
+    }
+  });
+}
