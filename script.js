@@ -303,3 +303,38 @@ if (mediaViewer && mediaViewerContent && mediaViewerClose) {
     }
   });
 }
+/* =========================================
+   7. LAZY LOADING VIDEO PREVIEWS
+========================================= */
+
+const lazyVideos = document.querySelectorAll("video[data-src]");
+
+function loadVideoPreview(video) {
+  video.preload = "metadata";
+  video.src = video.dataset.src;
+  video.removeAttribute("data-src");
+  video.load();
+}
+
+if ("IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          loadVideoPreview(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      rootMargin: "400px 0px",
+      threshold: 0,
+    },
+  );
+
+  lazyVideos.forEach((video) => {
+    videoObserver.observe(video);
+  });
+} else {
+  lazyVideos.forEach(loadVideoPreview);
+}

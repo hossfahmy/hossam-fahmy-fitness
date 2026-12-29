@@ -1,0 +1,10 @@
+ assets/fonts/DMSans-VariableFont_opsz,wght.ttf   | Bin [31m0[m -> [32m238984[m bytes
+ assets/fonts/DMSans-VariableFont_opsz,wght.woff2 | Bin [31m0[m -> [32m88568[m bytes
+ assets/fonts/Manrope-VariableFont_wght.ttf       | Bin [31m0[m -> [32m164596[m bytes
+ assets/fonts/Manrope-VariableFont_wght.woff2     | Bin [31m0[m -> [32m53728[m bytes
+ assets/fonts/dm-sans-OFL.txt                     |  93 [32m+++++++++++++++++++++++[m
+ assets/fonts/manrope-OFL.txt                     |  93 [32m+++++++++++++++++++++++[m
+ index.html                                       |  43 [32m++++++[m[31m-----[m
+ script.js                                        |  35 [32m+++++++++[m
+ styles.css                                       |  18 [32m++++[m[31m-[m
+ 9 files changed, 262 insertions(+), 20 deletions(-)
